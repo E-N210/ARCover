@@ -17,6 +17,16 @@
      <a-scene mindar-image="imageTargetSrc: ./targets.mind;" xr-mode-ui="enabled: false" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
         <a-assets>
             <img id="oldman" src="./oldman.png">
+            <video
+                id="myVideo"
+                src="./ezgif.mp4"
+                autoplay
+                loop
+                muted
+                playsinline
+                webkit-playsinline
+                crossorigin="anonymous">
+            </video>
         </a-assets>
 
         <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
@@ -43,12 +53,16 @@
 
     <script>
 
+        const sceneEl = document.querySelector('a-scene');
+
         const mainEntity = document.getElementById("main")
 
         const ui = document.getElementById("ui")
+        ui.style.display="none"
         
 
         const gif = document.createElement('a-entity')
+
         gif.setAttribute('geometry', {
             primitive: 'plane',
             height: 0.53,
@@ -62,7 +76,7 @@
         })
 
         gif.setAttribute("material", {
-            src: "./ezgif.mp4",
+            src: "#myVideo",
             transparent: true,
             shader: "flat",
             side: "double"
@@ -110,6 +124,10 @@
         mainEntity.addEventListener("targetLost", event => {  
             ui.style.display="flex"
         })
+
+        sceneEl.addEventListener("arReady", (event) => {
+            ui.style.display="flex"
+        });
 
 
     </script>
