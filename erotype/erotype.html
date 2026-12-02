@@ -61,30 +61,18 @@
         ui.style.display="none"
         
 
-        const gif = document.createElement('a-entity')
+        const gif = document.createElement('a-video')
+   
 
-        gif.setAttribute('geometry', {
-            primitive: 'plane',
-            height: 0.53,
-            width: 0.38,
+        gif.setAttribute("position", {
+            x: 0.02,
+            y: -0.1,
+            z: 0
         });
 
-        gif.setAttribute("position",{
-            x:0.02,
-            y:-0.1,
-            z:0
-        })
-
-        gif.setAttribute("material", {
-            src: "#myVideo",
-            transparent: true,
-            shader: "flat",
-            side: "double"
-        });
-
-        gif.addEventListener("materialtextureloaded", () => {
-            gif.setAttribute("visible", true);
-        }, { once: true });
+        gif.setAttribute("width", 0.38);
+        gif.setAttribute("height", 0.53);
+        gif.setAttribute("src", "#myVideo");
 
         mainEntity.appendChild(gif)
 
